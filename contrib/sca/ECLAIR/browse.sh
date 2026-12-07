@@ -63,4 +63,4 @@ fi
 
 # Restart the eclair_report server and open the default browser on
 # ECLAIR detailed reports.
-"${ECLAIR_PATH}eclair_report" "-db='${PROJECT_ECD}'" "-eval_file='${HERE}/browse.ecl'"
+"${ECLAIR_PATH}/eclair_report" "-db='${PROJECT_ECD}'" "-eval_file='${HERE}/browse.ecl'"

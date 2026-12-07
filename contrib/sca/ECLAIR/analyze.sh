@@ -26,7 +26,7 @@ source "${SCRIPT_DIR}/parameters.sh"
 # Absolute path of the ECLAIR bin directory.
 ECLAIR_PATH="${ECLAIR_PATH:-/opt/bugseng/eclair/bin}"
 
-TOP="${SCRIPT_DIR%sca/ECLAIR}"
+TOP="${SCRIPT_DIR%debug/analysis/sca/ECLAIR}"
 # Directory where to put all ECLAIR output and temporary files.
 ECLAIR_OUTPUT_DIR="${PWD}/out"
 
@@ -49,10 +49,10 @@ mkdir -p "${ECLAIR_DATA_DIR}"
 
 (
   cd "${TOP}"
-  cmake --build obj --target clean --parallel 4
+  cmake -DOPENDRUID_ACTION=clean-configured -P "../gencode/build.cmake"
   # Perform the build (from scratch) in an ECLAIR environment.
   "${ECLAIR_PATH}/eclair_env" "-eval_file='${SCRIPT_DIR}/${ANALYSIS}.ecl'" \
-    -- cmake --build obj --target all --parallel 4
+    -- cmake -DOPENDRUID_PRESET=debug -P "../gencode/build.cmake"
 )
 
 # Create the project database.
